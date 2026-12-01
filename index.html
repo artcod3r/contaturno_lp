@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conta Turno — Auditor de Ponto CLT, Banco de Horas e Simulador Fim da 6x1</title>
+  <meta name="description" content="O auditor de bolso do trabalhador brasileiro. Controle suas batidas offline, acompanhe folgas adiadas por convenção coletiva, simule a transição 44h → 42h → 40h e gere Espelho de Ponto em PDF.">
+  <meta property="og:title" content="Conta Turno — Não deixe erros do RH comerem o seu salário">
+  <meta property="og:description" content="Controle suas batidas de ponto 100% offline, calcule sua hora na transição da escala 6x1 para 5x2 e gere relatórios em PDF para auditar o holerite.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://contaturno.artcoder.com.br">
+  <link rel="icon" type="image/png" href="./assets/images/logo_box.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body class="bg-obsidian text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+
+  <!-- 1. Navbar Fixa -->
+  <header class="sticky top-0 z-50 border-b border-dark-border bg-obsidian/85 backdrop-blur-md">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6" aria-label="Navegação principal">
+      <a href="#topo" class="flex items-center gap-2.5 text-white focus:outline-none">
+        <img src="./assets/images/logo_wo_bg.png" alt="Logo Conta Turno" class="h-9 w-9 rounded-lg object-contain">
+        <span class="font-display text-lg font-bold tracking-tight text-white">Conta Turno</span>
+      </a>
+
+      <div class="hidden items-center gap-7 text-sm font-medium text-slate-300 md:flex">
+        <a href="#simulador" class="transition hover:text-white">Simulador 6x1</a>
+        <a href="#funcionalidades" class="transition hover:text-white">Funcionalidades</a>
+        <a href="#auditoria-pdf" class="transition hover:text-white">Auditoria PDF</a>
+        <a href="#planos" class="transition hover:text-white">Planos</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="#baixar" data-play-cta class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
+          Baixar Grátis
+        </a>
+
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu" class="inline-flex items-center justify-center rounded-xl border border-dark-border bg-dark-card p-2 text-slate-300 transition hover:text-white md:hidden">
+          <svg id="menu-icon-open" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-dark-border bg-obsidian px-4 pb-4 pt-2 md:hidden">
+      <div class="flex flex-col space-y-2 text-sm font-medium text-slate-300">
+        <a href="#simulador" class="rounded-lg px-3 py-2 transition hover:bg-dark-card hover:text-white">Simulador 6x1</a>
+        <a href="#funcionalidades" class="rounded-lg px-3 py-2 transition hover:bg-dark-card hover:text-white">Funcionalidades</a>
+        <a href="#auditoria-pdf" class="rounded-lg px-3 py-2 transition hover:bg-dark-card hover:text-white">Auditoria PDF</a>
+        <a href="#planos" class="rounded-lg px-3 py-2 transition hover:bg-dark-card hover:text-white">Planos</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 2. Hero Section -->
+    <section class="relative overflow-hidden bg-obsidian pb-16 pt-12 text-white sm:pb-24 sm:pt-20">
+      <!-- Subtle background glow -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-3.5 py-1.5 text-xs font-semibold text-sky-300">
+            <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse-dot"></span>
+            Atualizado para a transição da Escala 6x1 → 5x2
+          </div>
+
+          <h1 class="mt-6 font-display text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+            Não deixe erros do RH comerem o seu salário. Audite cada minuto do seu turno.
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Registre suas batidas offline, acompanhe folgas adiadas por convenção coletiva e descubra quanto sua hora extra realmente vale na nova jornada de 42h e 40h.
+          </p>
+
+          <div id="baixar" class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#google-play" data-play-cta class="inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 px-6 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+              </svg>
+              <span>Em breve na Google Play</span>
+            </a>
+
+            <a href="#simulador" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-dark-border bg-dark-card px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
+              Simular minha hora na 5x2 ↓
+            </a>
+          </div>
+
+          <p class="mt-3.5 text-xs text-slate-400">
+            Grátis para começar • Funciona sem internet (Offline-First) • Exclusivo para Android
+          </p>
+
+          <!-- Quick Proof Points -->
+          <div class="mt-8 grid grid-cols-3 gap-3 border-t border-dark-border pt-6 sm:max-w-lg">
+            <div>
+              <p class="font-display text-lg font-bold text-white tabular-nums">44h → 40h</p>
+              <p class="text-xs text-slate-400">Divisor 220, 210 e 200</p>
+            </div>
+            <div>
+              <p class="font-display text-lg font-bold text-emerald-400 tabular-nums">Art. 58 CLT</p>
+              <p class="text-xs text-slate-400">Tolerância 5/10 min</p>
+            </div>
+            <div>
+              <p class="font-display text-lg font-bold text-sky-400 tabular-nums">52m30s</p>
+              <p class="text-xs text-slate-400">Hora noturna reduzida</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: App Mockup -->
+        <div class="lg:col-span-5">
+          <div class="mx-auto max-w-sm rounded-[2rem] border border-dark-border bg-dark-card p-4 shadow-2xl">
+            <!-- Phone Status Bar -->
+            <div class="flex items-center justify-between px-2 pb-3 text-[11px] font-medium text-slate-400">
+              <span class="tabular-nums">17:24</span>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-400">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                Offline • SQLite Local
+              </span>
+            </div>
+
+            <!-- App Header -->
+            <div class="rounded-2xl border border-dark-border bg-obsidian p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-medium text-slate-400">Jornada Ativa • Escala 5x2 (42h)</p>
+                  <p class="mt-0.5 font-display text-sm font-bold text-white">Turno Comercial — Divisor 210</p>
+                </div>
+                <span class="rounded-lg bg-sky-400/10 px-2 py-1 text-[11px] font-semibold text-sky-400">8h24m/dia</span>
+              </div>
+
+              <!-- Live Chronometer -->
+              <div class="mt-4 flex items-baseline justify-between border-t border-dark-border pt-4">
+                <div>
+                  <p class="text-[11px] uppercase tracking-wider text-slate-400">Tempo trabalhado hoje</p>
+                  <p id="hero-live-timer" class="mt-1 font-display text-3xl font-extrabold tracking-tight text-white tabular-nums">08:24:12</p>
+                </div>
+                <span class="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-400">Meta atingida</span>
+              </div>
+            </div>
+
+            <!-- 4 Punches of the Day -->
+            <div class="mt-3 rounded-2xl border border-dark-border bg-obsidian p-4">
+              <div class="flex items-center justify-between">
+                <p class="text-xs font-semibold text-slate-300">Batidas de Hoje</p>
+                <span class="text-[11px] text-slate-400">Tolerância Art. 58 OK</span>
+              </div>
+              <div class="mt-3 grid grid-cols-4 gap-2 text-center">
+                <div class="rounded-xl border border-dark-border bg-dark-card p-2">
+                  <p class="text-[10px] text-slate-400">Entrada</p>
+                  <p class="mt-0.5 font-display text-sm font-bold text-white tabular-nums">08:00</p>
+                </div>
+                <div class="rounded-xl border border-dark-border bg-dark-card p-2">
+                  <p class="text-[10px] text-slate-400">Almoço</p>
+                  <p class="mt-0.5 font-display text-sm font-bold text-white tabular-nums">12:00</p>
+                </div>
+                <div class="rounded-xl border border-dark-border bg-dark-card p-2">
+                  <p class="text-[10px] text-slate-400">Retorno</p>
+                  <p class="mt-0.5 font-display text-sm font-bold text-white tabular-nums">13:00</p>
+                </div>
+                <div class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-2">
+                  <p class="text-[10px] text-emerald-300">Saída</p>
+                  <p class="mt-0.5 font-display text-sm font-bold text-emerald-400 tabular-nums">17:24</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Green Extra Balance Card -->
+            <div class="mt-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-xs font-medium text-emerald-200">Saldo Extra Acumulado (Mês)</p>
+                  <p class="mt-1 font-display text-2xl font-extrabold text-emerald-400 tabular-nums">+ R$ 342,80</p>
+                </div>
+                <div class="text-right">
+                  <p class="text-xs font-semibold text-white tabular-nums">+14h 20m</p>
+                  <p class="text-[11px] text-emerald-300">HE 50% + Noturno</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alert Preview -->
+            <div class="mt-3 flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5">
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+                </svg>
+                <p class="text-[11px] font-medium text-amber-200">1 folga adiada vence em <strong class="text-amber-300">6 dias</strong></p>
+              </div>
+              <span class="text-[10px] font-semibold uppercase text-amber-400">Convenção</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Seção Interativa — Simulador "Fim da 6x1" -->
+    <section id="simulador" class="border-y border-light-border bg-ice py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700">
+            Calculadora Trabalhista Interativa
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Simulador "Fim da 6x1": quanto vale a sua hora?
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Na transição gradual de 44h para 42h e 40h semanais, o seu salário mensal não cai — mas o divisor diminui, aumentando o valor real da sua hora normal e da sua hora extra.
+          </p>
+        </div>
+
+        <div class="mt-10 rounded-2xl border border-light-border bg-white p-5 sm:p-8">
+          <!-- Controls Row -->
+          <div class="grid gap-5 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <label for="sim-salary" class="block text-sm font-semibold text-slate-800">Seu Salário Bruto Mensal (R$)</label>
+              <div class="relative mt-2">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500">R$</span>
+                <input id="sim-salary" type="text" inputmode="decimal" value="2.200,00" class="w-full rounded-xl border border-slate-300 bg-slate-50 py-3 pl-10 pr-4 font-display text-lg font-bold text-slate-900 tabular-nums transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20" aria-label="Salário bruto mensal em reais">
+              </div>
+            </div>
+
+            <div class="lg:col-span-4">
+              <label for="sim-current-journey" class="block text-sm font-semibold text-slate-800">Jornada Atual (Antes)</label>
+              <select id="sim-current-journey" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                <option value="220" selected>44h semanais — Divisor 220 (6x1)</option>
+                <option value="210">42h semanais — Divisor 210 (Transição)</option>
+                <option value="200">40h semanais — Divisor 200 (5x2)</option>
+                <option value="150">30h semanais — Divisor 150 (Estágio)</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-4">
+              <label for="sim-target-journey" class="block text-sm font-semibold text-slate-800">Nova Jornada (Comparar com)</label>
+              <select id="sim-target-journey" class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-3 text-sm font-medium text-slate-900 transition focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20">
+                <option value="220">44h semanais — Divisor 220</option>
+                <option value="210" selected>42h semanais — Divisor 210 (8h24m/dia)</option>
+                <option value="200">40h semanais — Divisor 200 (8h/dia)</option>
+                <option value="150">30h semanais — Divisor 150 (Estágio)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div class="mt-4 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-slate-500">Cenários rápidos:</span>
+            <button type="button" data-sim-preset="220:210" class="rounded-lg border border-slate-900 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition">44h → 42h (Divisor 210)</button>
+            <button type="button" data-sim-preset="220:200" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300">44h → 40h (Divisor 200)</button>
+            <button type="button" data-sim-preset="220:150" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300">Estágio 30h (Divisor 150)</button>
+          </div>
+
+          <!-- Comparison Grid -->
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <!-- Current Card -->
+            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+                <h3 class="font-display text-base font-bold text-slate-700">Jornada Atual</h3>
+                <span class="text-xs font-medium text-slate-500">Base de comparação</span>
+              </div>
+              <dl class="mt-4 space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-600">Valor da Hora Normal</dt>
+                  <dd id="res-current-normal" class="font-display text-base font-bold text-slate-900 tabular-nums">R$ 10,00</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-600">Hora Extra 50%</dt>
+                  <dd id="res-current-he50" class="font-display text-base font-bold text-slate-900 tabular-nums">R$ 15,00</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-600">Hora Extra 100% (Domingo/Feriado)</dt>
+                  <dd id="res-current-he100" class="font-display text-base font-bold text-slate-900 tabular-nums">R$ 20,00</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-600">
+                    Hora Noturna Efetiva
+                    <span class="block text-[11px] text-slate-400">+20% adicional + redução ficta (52m30s)</span>
+                  </dt>
+                  <dd id="res-current-night" class="font-display text-base font-bold text-slate-900 tabular-nums">R$ 13,71</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Target Card -->
+            <div class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 p-5">
+              <div class="flex items-center justify-between border-b border-emerald-200/70 pb-3">
+                <h3 class="font-display text-base font-bold text-slate-900">Nova Jornada</h3>
+                <span id="sim-gain-badge" class="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 tabular-nums">+4,76% por hora</span>
+              </div>
+              <dl class="mt-4 space-y-3 text-sm">
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-700">Valor da Hora Normal</dt>
+                  <dd id="res-target-normal" class="font-display text-base font-bold text-emerald-700 tabular-nums">R$ 10,48</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-700">Hora Extra 50%</dt>
+                  <dd id="res-target-he50" class="font-display text-base font-bold text-emerald-700 tabular-nums">R$ 15,71</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-700">Hora Extra 100% (Domingo/Feriado)</dt>
+                  <dd id="res-target-he100" class="font-display text-base font-bold text-emerald-700 tabular-nums">R$ 20,95</dd>
+                </div>
+                <div class="flex items-center justify-between">
+                  <dt class="text-slate-700">
+                    Hora Noturna Efetiva
+                    <span class="block text-[11px] text-slate-500">+20% adicional + redução ficta (52m30s)</span>
+                  </dt>
+                  <dd id="res-target-night" class="font-display text-base font-bold text-emerald-700 tabular-nums">R$ 14,37</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Dynamic Alerta de Ganho -->
+          <div id="sim-alert-box" class="mt-6 flex flex-col gap-3 rounded-2xl border border-amber-300/70 bg-amber-50 p-4 sm:flex-row sm:items-start">
+            <svg class="h-5 w-5 shrink-0 text-amber-600 sm:mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <div>
+              <p id="sim-alert-title" class="font-display text-sm font-bold text-amber-950">Sua hora trabalhada valoriza +4,76% na transição</p>
+              <p id="sim-alert-body" class="mt-1 text-sm leading-relaxed text-amber-900">
+                Na transição de 44h para 42h, sua hora extra sobe +4,76% (e +10% nas 40h). Se o RH mantiver o divisor 220 no seu holerite, você perde dinheiro todo mês.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Grid de Dores & Soluções — "O Escudo do Trabalhador" -->
+    <section id="funcionalidades" class="bg-ice py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">O Escudo do Trabalhador</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Feito para a realidade do chão de fábrica, comércio e turnos rotativos
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Nada de planilhas confusas. O Conta Turno aplica as regras da CLT automaticamente para você saber exatamente quanto tem a receber.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2">
+          <!-- Card 1 -->
+          <article class="rounded-2xl border border-light-border bg-white p-6 transition hover:border-slate-300">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-900 text-sky-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Escala 5x2 Real (8h24m/dia)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Pré-configurado para 2 dias de descanso obrigatórios e jornadas de 44h (divisor 220), 42h (divisor 210) ou 40h semanais (divisor 200), acompanhando o calendário de transição até 2027.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="rounded-2xl border border-light-border bg-white p-6 transition hover:border-slate-300">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Radar de Folgas Adiadas (Convenção Coletiva)</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Trabalhou na folga por acordo coletivo? O app cria uma contagem regressiva para o prazo legal de reposição (mesmo mês ou mês subsequente) e alerta antes de vencer e virar Hora Extra 100%.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="rounded-2xl border border-light-border bg-white p-6 transition hover:border-slate-300">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">Cálculo CLT sem Gambiarra</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Aplica a tolerância legal do Art. 58 (5 min por batida / 10 min diários), adicional noturno das 22h às 05h com hora reduzida de 52m30s e fechamento de ciclo customizável (ex: dia 16 a 15).
+            </p>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="rounded-2xl border border-light-border bg-white p-6 transition hover:border-slate-300">
+            <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-slate-800">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-slate-900">100% Offline e Privado</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              Funciona sem sinal no subsolo de fábricas, câmaras frias ou no metrô. Todos os seus dados ficam salvos localmente no seu aparelho (SQLite), sem depender de nuvem ou login obrigatório.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Destaque Visual — Espelho de Ponto em PDF -->
+    <section id="auditoria-pdf" class="bg-obsidian py-16 text-white sm:py-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12">
+        <!-- PDF Visual Preview -->
+        <div class="order-2 lg:order-1 lg:col-span-6">
+          <div class="rounded-2xl border border-slate-200/15 bg-white p-5 text-slate-900 shadow-2xl sm:p-7">
+            <div class="flex items-start justify-between border-b border-slate-200 pb-4">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Espelho de Ponto — Auditoria Pessoal</p>
+                <p class="mt-1 font-display text-lg font-bold text-slate-900">Competência: 16/11 a 15/12</p>
+                <p class="text-xs text-slate-500">Escala 5x2 • Jornada 42h (Divisor 210)</p>
+              </div>
+              <span class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700">PDF Oficial</span>
+            </div>
+
+            <!-- Summary Metrics -->
+            <div class="mt-4 grid grid-cols-3 gap-2.5">
+              <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p class="text-[11px] text-slate-500">Horas Normais</p>
+                <p class="mt-0.5 font-display text-base font-bold text-slate-900 tabular-nums">176h 24m</p>
+              </div>
+              <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                <p class="text-[11px] text-emerald-700">Extras 50%</p>
+                <p class="mt-0.5 font-display text-base font-bold text-emerald-700 tabular-nums">12h 15m</p>
+              </div>
+              <div class="rounded-xl border border-red-200 bg-red-50 p-3">
+                <p class="text-[11px] text-red-700">Extras 100%</p>
+                <p class="mt-0.5 font-display text-base font-bold text-red-700 tabular-nums">08h 00m</p>
+              </div>
+            </div>
+
+            <!-- Deferred Day-Off Table -->
+            <div class="mt-5">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Auditoria de Folgas Adiadas (Convenção)</p>
+              <div class="mt-2 overflow-hidden rounded-xl border border-slate-200">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                      <th class="px-3 py-2 font-semibold">Folga Trabalhada</th>
+                      <th class="px-3 py-2 font-semibold">Prazo Legal</th>
+                      <th class="px-3 py-2 font-semibold">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 tabular-nums">
+                    <tr>
+                      <td class="px-3 py-2 font-medium text-slate-800">09/11 (Dom)</td>
+                      <td class="px-3 py-2 text-slate-600">31/12</td>
+                      <td class="px-3 py-2"><span class="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800">Pendente</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-medium text-slate-800">12/10 (Feriado)</td>
+                      <td class="px-3 py-2 text-slate-600">30/11</td>
+                      <td class="px-3 py-2"><span class="rounded bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold text-red-700">Vencida → HE 100%</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2 font-medium text-slate-800">19/10 (Sáb)</td>
+                      <td class="px-3 py-2 text-slate-600">30/11</td>
+                      <td class="px-3 py-2"><span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">Compensada</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Signature Footer -->
+            <div class="mt-5 flex items-end justify-between border-t border-dashed border-slate-300 pt-4 text-[11px] text-slate-500">
+              <div>
+                <div class="h-px w-40 bg-slate-300"></div>
+                <p class="mt-1">Assinatura do Trabalhador</p>
+              </div>
+              <p class="font-medium text-slate-400">Gerado offline via Conta Turno</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Copy -->
+        <div class="order-1 lg:order-2 lg:col-span-6">
+          <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+            Auditoria Contra o Holerite
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Espelho de Ponto em PDF pronto para confrontar erros do RH
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-300">
+            Quando o holerite vem menor do que deveria, memória não basta — você precisa de datas, horários exatos e cálculo discriminado.
+          </p>
+          <ul class="mt-6 space-y-3 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Resumo completo de horas normais, extras 50%, extras 100% e adicional noturno reduzido.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Histórico de folgas adiadas por convenção coletiva, mostrando quais venceram sem compensação.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Provas organizadas mês a mês para evitar prejuízos no fechamento da folha ou em uma futura rescisão.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Tabela de Planos Transparente (3 Colunas) -->
+    <section id="planos" class="border-b border-light-border bg-ice py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Preço Justo e Transparente</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Comece grátis. Evolua quando precisar auditar.
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Sem assinaturas abusivas nem letras miúdas. Escolha o formato que cabe no seu bolso.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+          <!-- Plano Gratuito -->
+          <div class="flex flex-col justify-between rounded-2xl border border-light-border bg-white p-6 sm:p-8">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">Gratuito</h3>
+              <p class="mt-1 text-sm text-slate-500">Para controle diário essencial</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold text-slate-900 tabular-nums">R$ 0</span>
+                <span class="text-sm font-medium text-slate-500">/ para sempre</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Registro ilimitado de pontos (1 perfil de trabalho)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Cálculo automático de saldo diário e mensal</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Simulador de valor-hora (44h / 42h / 40h)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Lembretes diários configuráveis</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50">
+              Começar Grátis
+            </a>
+          </div>
+
+          <!-- Plano PRO Anual -->
+          <div class="flex flex-col justify-between rounded-2xl border border-light-border bg-white p-6 sm:p-8">
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">PRO Anual</h3>
+              <p class="mt-1 text-sm text-slate-500">Auditoria completa por menos de R$ 1,70/mês</p>
+              <div class="mt-5 flex items-baseline gap-1">
+                <span class="font-display text-4xl font-extrabold text-slate-900 tabular-nums">R$ 19,90</span>
+                <span class="text-sm font-medium text-slate-500">/ ano</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Exportação ilimitada de Espelho de Ponto em PDF Oficial</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Múltiplos perfis/empregos (CLT + Freela / 2 turnos)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Controle completo de Folgas Adiadas com alertas</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Anexo de fotos dos comprovantes do REP</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800">
+              Escolher PRO Anual
+            </a>
+          </div>
+
+          <!-- Plano PRO Vitalício (Destaque Emerald) -->
+          <div class="relative flex flex-col justify-between rounded-2xl border-2 border-emerald-500 bg-white p-6 shadow-sm sm:p-8">
+            <span class="absolute -top-3 right-6 rounded-full bg-emerald-500 px-3 py-0.5 text-xs font-bold text-slate-950">
+              Melhor Custo-Benefício
+            </span>
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-900">PRO Vitalício</h3>
+              <p class="mt-1 text-sm text-slate-600">Pague uma única vez e use para sempre</p>
+              <div class="mt-5 flex items-baseline gap-1.5">
+                <span class="font-display text-4xl font-extrabold text-emerald-600 tabular-nums">R$ 29,90</span>
+                <span class="text-sm font-semibold text-slate-600">pagamento único</span>
+              </div>
+              <ul class="mt-6 space-y-3 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span><strong>Tudo do PRO Anual</strong>, sem renovação</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Exportação ilimitada de Espelho de Ponto em PDF Oficial</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Múltiplos perfis, Radar de Folgas Adiadas e anexo de comprovantes REP</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
+                  <span>Atualizações da transição 44h → 42h → 40h garantidas</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+              Garantir Acesso Vitalício
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ (Accordion) -->
+    <section id="faq" class="bg-ice py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <h2 class="font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Perguntas Frequentes
+          </h2>
+          <p class="mt-3 text-base text-slate-600">
+            Tire suas dúvidas sobre o funcionamento do Conta Turno e as regras da CLT.
+          </p>
+        </div>
+
+        <div class="mt-10 space-y-3">
+          <details class="group rounded-2xl border border-light-border bg-white p-5" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-slate-900">
+              <span>O app substitui o relógio de ponto da empresa?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Não. O Conta Turno é uma ferramenta pessoal de controle e auditoria do trabalhador. Você continua batendo o ponto oficial no relógio da empresa (REP) e usa o app para conferir se o banco de horas, as horas extras e os descontos no holerite estão corretos.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-light-border bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-slate-900">
+              <span>Como funciona o cálculo das 42 horas semanais?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Na escala 5x2 com 42 horas semanais, você trabalha 5 dias com carga diária de 8h24m e tem 2 dias de descanso obrigatório na semana. Para calcular o valor da sua hora normal e das horas extras, o divisor mensal cai de 220 para 210 — o que valoriza cada hora trabalhada em +4,76%.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-light-border bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-slate-900">
+              <span>E se eu trabalhar na minha folga por convenção coletiva?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Quando a empresa adia sua folga prevista por convenção coletiva, a reposição precisa ocorrer dentro do prazo legal (normalmente no mesmo mês ou, no máximo, no mês subsequente). O Conta Turno monitora esse prazo e avisa antes do vencimento para que, caso não seja compensada, seja cobrada como Hora Extra 100%.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-light-border bg-white p-5">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-slate-900">
+              <span>Preciso de internet para bater o ponto?</span>
+              <svg class="faq-chevron h-5 w-5 shrink-0 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" /></svg>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600">
+              Não. O aplicativo é 100% offline-first: você registra suas batidas sem internet, no subsolo de fábricas, no metrô ou em áreas sem sinal, e tudo fica salvo com segurança no próprio aparelho.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="bg-obsidian py-14 text-center text-white sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="font-display text-2xl font-extrabold tracking-tight text-white sm:text-4xl">
+          Tenha o controle do seu turno no bolso
+        </h2>
+        <p class="mt-3 text-base text-slate-300">
+          Baixe o Conta Turno gratuitamente no Android e comece a auditar suas horas hoje mesmo.
+        </p>
+        <div class="mt-7 flex justify-center">
+          <a href="#baixar" data-play-cta class="inline-flex items-center gap-3 rounded-2xl bg-emerald-500 px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            <span>Em breve na Google Play</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer class="border-t border-dark-border bg-obsidian py-10 text-slate-400">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div class="flex items-center gap-2.5">
+          <img src="./assets/images/logo_wo_bg.png" alt="Logo Conta Turno" class="h-8 w-8 rounded-lg object-contain">
+          <div>
+            <p class="font-display text-sm font-bold text-white">Conta Turno</p>
+            <p class="text-xs text-slate-400">
+              Um produto <a href="https://artcoder.com.br" target="_blank" rel="noopener noreferrer" class="text-slate-200 underline hover:text-white">ArtCoder</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-6 text-xs font-medium text-slate-300">
+          <a href="./privacy" class="transition hover:text-white">Política de Privacidade</a>
+          <a href="./terms" class="transition hover:text-white">Termos de Uso</a>
+          <a href="mailto:contato@artcoder.com.br" class="transition hover:text-white">Contato / Suporte</a>
+        </div>
+      </div>
+
+      <p class="mt-8 border-t border-dark-border pt-6 text-xs leading-relaxed text-slate-500">
+        Ferramenta de apoio e conferência pessoal baseada na CLT e normas vigentes. Não substitui o registro oficial do empregador.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast for pre-launch Google Play CTA -->
+  <div id="store-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden translate-y-2 rounded-2xl border border-dark-border bg-dark-card px-4 py-3 text-sm text-white opacity-0 shadow-2xl transition-all duration-200">
+    <p class="font-display font-bold text-emerald-400">Em breve na Google Play!</p>
+    <p class="mt-0.5 text-xs text-slate-300">O app Android está em fase final de publicação. Dúvidas: contato@artcoder.com.br</p>
+  </div>
+
+  <script src="./assets/js/app.js" defer></script>
+</body>
+</html>
