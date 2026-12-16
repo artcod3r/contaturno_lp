@@ -75,6 +75,24 @@ Todos os botões marcados com `data-play-cta` passarão a apontar diretamente pa
 
 ---
 
+## SEO & GA4 via Google Tag Manager (`GTM-KRFDZB9X`)
+
+- **SEO Técnico:** `robots.txt`, `sitemap.xml`, `canonical`, Open Graph (`og-image.png` `1200x630`), Twitter Cards e dados estruturados JSON-LD (`WebSite`, `SoftwareApplication`, `FAQPage`).
+- **LGPD & Consent Mode v2:** O banner de consentimento persiste a escolha em `localStorage` (`ct_consent`) e atualiza `analytics_storage` (`granted` / `denied`) via `gtag('consent', 'update', ...)`.
+- **Eventos no `dataLayer` (sem PII):**
+  - `cta_google_play_click` (`cta_location`, `store_live`)
+  - `cta_simulator_scroll` (`cta_location`)
+  - `simulator_preset_click` (`preset`, `current_divisor`, `target_divisor`)
+  - `simulator_calculate` (`current_divisor`, `target_divisor`, `salary_bracket`) — debounced 800ms
+  - `section_view` (`section_id`) — via `IntersectionObserver`
+  - `faq_open` (`faq_question`)
+  - `contact_click` (`link_url`)
+  - `consent_update` (`consent_status`)
+
+Para ativar no painel do GTM (`GTM-KRFDZB9X`): crie a tag **Google Tag (GA4)** com acionador **Initialization - All Pages** e uma tag **GA4 Event** usando acionador de **Evento Personalizado** (regex `^(cta_google_play_click|cta_simulator_scroll|simulator_preset_click|simulator_calculate|section_view|faq_open|contact_click)$`) enviando o nome `{{Event}}` e os parâmetros correspondentes como variáveis de camada de dados.
+
+---
+
 ## Deploy no Cloudflare Pages
 
 O projeto suporta duas formas de deploy no Cloudflare Pages:

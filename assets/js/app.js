@@ -14,6 +14,23 @@ const pctFormatter = new Intl.NumberFormat('pt-BR', {
   maximumFractionDigits: 2,
 });
 
+// Analytics helper (GA4 via GTM dataLayer)
+function trackEvent(eventName, params = {}) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: eventName,
+    ...params,
+  });
+}
+
+function getSalaryBracket(salary) {
+  if (salary <= 1600) return 'ate_1600';
+  if (salary <= 2500) return '1601_2500';
+  if (salary <= 4000) return '2501_4000';
+  if (salary <= 7000) return '4001_7000';
+  return 'acima_7000';
+}
+
 // 1. Mobile Navigation
 function initMobileMenu() {
   const toggleBtn = document.getElementById('mobile-menu-btn');
@@ -177,14 +194,35 @@ function initSimulator() {
     }
   }
 
+  let simDebounce;
+  function trackSimulatorCalculation() {
+    clearTimeout(simDebounce);
+    simDebounce = setTimeout(() => {
+      const salary = parseSalary(salaryInput.value);
+      trackEvent('simulator_calculate', {
+        current_divisor: parseInt(currentSelect.value, 10),
+        target_divisor: parseInt(targetSelect.value, 10),
+        salary_bracket: getSalaryBracket(salary),
+      });
+    }, 800);
+  }
+
   salaryInput.addEventListener('input', (e) => {
     const formatted = formatCurrencyInput(e.target.value);
     e.target.value = formatted;
     updateSimulator();
+    trackSimulatorCalculation();
   });
 
-  currentSelect.addEventListener('change', updateSimulator);
-  targetSelect.addEventListener('change', updateSimulator);
+  currentSelect.addEventListener('change', () => {
+    updateSimulator();
+    trackSimulatorCalculation();
+  });
+
+  targetSelect.addEventListener('change', () => {
+    updateSimulator();
+    trackSimulatorCalculation();
+  });
 
   presetButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -198,6 +236,11 @@ function initSimulator() {
       btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-200');
       btn.classList.add('bg-slate-900', 'text-white', 'border-slate-900');
       updateSimulator();
+      trackEvent('simulator_preset_click', {
+        preset: btn.dataset.simPreset,
+        current_divisor: parseInt(curr, 10),
+        target_divisor: parseInt(targ, 10),
+      });
     });
   });
 
@@ -212,15 +255,27 @@ function initStoreCtas() {
   let toastTimeout;
 
   ctaButtons.forEach((btn) => {
+    const location = btn.dataset.ctaLocation || 'unknown';
+
     if (GOOGLE_PLAY_URL) {
       btn.setAttribute('href', GOOGLE_PLAY_URL);
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
+      btn.addEventListener('click', () => {
+        trackEvent('cta_google_play_click', {
+          cta_location: location,
+          store_live: true,
+        });
+      });
       return;
     }
 
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      trackEvent('cta_google_play_click', {
+        cta_location: location,
+        store_live: false,
+      });
       if (!toast) return;
       toast.classList.remove('hidden', 'opacity-0', 'translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
@@ -234,9 +289,101 @@ function initStoreCtas() {
   });
 }
 
+// 5. LGPD Consent Banner (Google Consent Mode v2)
+function initConsentBanner() {
+  const banner = document.getElementById('consent-banner');
+  const acceptBtn = document.getElementById('consent-accept');
+  const rejectBtn = document.getElementById('consent-reject');
+
+  if (!banner || !acceptBtn || !rejectBtn) return;
+
+  let saved = null;
+  try {
+    saved = localStorage.getItem('ct_consent');
+  } catch (e) {}
+
+  if (!saved) {
+    banner.classList.remove('hidden');
+  }
+
+  function applyConsent(status) {
+    try {
+      localStorage.setItem('ct_consent', status);
+    } catch (e) {}
+
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: status,
+      });
+    }
+
+    trackEvent('consent_update', { consent_status: status });
+    banner.classList.add('hidden');
+  }
+
+  acceptBtn.addEventListener('click', () => applyConsent('granted'));
+  rejectBtn.addEventListener('click', () => applyConsent('denied'));
+}
+
+// 6. Engagement Tracking (Sections, FAQ, Outbound/Support)
+function initEngagementTracking() {
+  // Simulator CTA in Hero
+  const simCta = document.querySelector('[data-cta-simulator]');
+  if (simCta) {
+    simCta.addEventListener('click', () => {
+      trackEvent('cta_simulator_scroll', { cta_location: 'hero' });
+    });
+  }
+
+  // FAQ Accordion opens
+  document.querySelectorAll('#faq details').forEach((detailsEl) => {
+    detailsEl.addEventListener('toggle', () => {
+      if (!detailsEl.open) return;
+      const summary = detailsEl.querySelector('summary span');
+      trackEvent('faq_open', {
+        faq_question: summary ? summary.textContent.trim() : 'unknown',
+      });
+    });
+  });
+
+  // Contact / Outbound links
+  document.querySelectorAll('a[href^="mailto:"], a[href*="artcoder.com.br"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackEvent('contact_click', {
+        link_url: link.getAttribute('href'),
+      });
+    });
+  });
+
+  // Section visibility (once per page load)
+  if ('IntersectionObserver' in window) {
+    const seenSections = new Set();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.id;
+          if (!id || seenSections.has(id)) return;
+          seenSections.add(id);
+          trackEvent('section_view', { section_id: id });
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    ['simulador', 'funcionalidades', 'auditoria-pdf', 'planos', 'faq'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initMobileMenu();
   initHeroChronometer();
   initSimulator();
   initStoreCtas();
+  initConsentBanner();
+  initEngagementTracking();
 });

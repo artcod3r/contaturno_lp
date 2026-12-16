@@ -3,19 +3,156 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Consent Mode v2 (Default) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('ct_consent'); } catch (e) {}
+      var granted = saved === 'granted';
+      gtag('consent', 'default', {
+        'analytics_storage': granted ? 'granted' : 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    })();
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KRFDZB9X');</script>
+  <!-- End Google Tag Manager -->
+
   <title>Conta Turno — Auditor de Ponto CLT, Banco de Horas e Simulador Fim da 6x1</title>
   <meta name="description" content="O auditor de bolso do trabalhador brasileiro. Controle suas batidas offline, acompanhe folgas adiadas por convenção coletiva, simule a transição 44h → 42h → 40h e gere Espelho de Ponto em PDF.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="canonical" href="https://contaturno.artcoder.com.br/">
+
+  <!-- Open Graph / WhatsApp -->
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Conta Turno">
   <meta property="og:title" content="Conta Turno — Não deixe erros do RH comerem o seu salário">
   <meta property="og:description" content="Controle suas batidas de ponto 100% offline, calcule sua hora na transição da escala 6x1 para 5x2 e gere relatórios em PDF para auditar o holerite.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://contaturno.artcoder.com.br">
+  <meta property="og:url" content="https://contaturno.artcoder.com.br/">
+  <meta property="og:image" content="https://contaturno.artcoder.com.br/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Conta Turno — Auditor de Ponto CLT e Simulador Fim da Escala 6x1">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conta Turno — Auditor de Ponto CLT e Simulador Fim da 6x1">
+  <meta name="twitter:description" content="Controle suas batidas offline, acompanhe folgas adiadas e descubra quanto sua hora extra vale na jornada de 42h e 40h.">
+  <meta name="twitter:image" content="https://contaturno.artcoder.com.br/assets/images/og-image.png">
+
   <link rel="icon" type="image/png" href="./assets/images/logo_box.png">
+  <link rel="apple-touch-icon" href="./assets/images/logo_box.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/styles.css">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Conta Turno",
+        "url": "https://contaturno.artcoder.com.br/",
+        "inLanguage": "pt-BR",
+        "publisher": {
+          "@type": "Organization",
+          "name": "ARTCODER SISTEMAS E TECNOLOGIA LTDA",
+          "url": "https://artcoder.com.br"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Conta Turno",
+        "operatingSystem": "Android",
+        "applicationCategory": "BusinessApplication",
+        "description": "Auditor de bolso do trabalhador brasileiro: controle de ponto offline-first, cálculo CLT (Art. 58, adicional noturno 52m30s), transição 44h/42h/40h e exportação de Espelho de Ponto em PDF.",
+        "url": "https://contaturno.artcoder.com.br/",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Plano Gratuito",
+            "price": "0",
+            "priceCurrency": "BRL"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plano PRO Anual",
+            "price": "19.90",
+            "priceCurrency": "BRL"
+          },
+          {
+            "@type": "Offer",
+            "name": "Plano PRO Vitalício",
+            "price": "29.90",
+            "priceCurrency": "BRL"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O app substitui o relógio de ponto da empresa?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. O Conta Turno é uma ferramenta pessoal de controle e auditoria do trabalhador. Você continua batendo o ponto oficial no relógio da empresa (REP) e usa o app para conferir se o banco de horas, as horas extras e os descontos no holerite estão corretos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o cálculo das 42 horas semanais?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Na escala 5x2 com 42 horas semanais, você trabalha 5 dias com carga diária de 8h24m e tem 2 dias de descanso obrigatório na semana. Para calcular o valor da sua hora normal e das horas extras, o divisor mensal cai de 220 para 210 — o que valoriza cada hora trabalhada em +4,76%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "E se eu trabalhar na minha folga por convenção coletiva?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Quando a empresa adia sua folga prevista por convenção coletiva, a reposição precisa ocorrer dentro do prazo legal (normalmente no mesmo mês ou, no máximo, no mês subsequente). O Conta Turno monitora esse prazo e avisa antes do vencimento para que, caso não seja compensada, seja cobrada como Hora Extra 100%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Preciso de internet para bater o ponto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Não. O aplicativo é 100% offline-first: você registra suas batidas sem internet, no subsolo de fábricas, no metrô ou em áreas sem sinal, e tudo fica salvo com segurança no próprio aparelho."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="bg-obsidian text-slate-900 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRFDZB9X"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- 1. Navbar Fixa -->
   <header class="sticky top-0 z-50 border-b border-dark-border bg-obsidian/85 backdrop-blur-md">
@@ -33,7 +170,7 @@
       </div>
 
       <div class="flex items-center gap-3">
-        <a href="#baixar" data-play-cta class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
+        <a href="#baixar" data-play-cta data-cta-location="navbar" class="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
           Baixar Grátis
         </a>
 
@@ -82,14 +219,14 @@
           </p>
 
           <div id="baixar" class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a href="#google-play" data-play-cta class="inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 px-6 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
+            <a href="#google-play" data-play-cta data-cta-location="hero" class="inline-flex items-center justify-center gap-3 rounded-2xl bg-emerald-500 px-6 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-obsidian">
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
               </svg>
               <span>Em breve na Google Play</span>
             </a>
 
-            <a href="#simulador" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-dark-border bg-dark-card px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
+            <a href="#simulador" data-cta-simulator class="inline-flex items-center justify-center gap-2 rounded-2xl border border-dark-border bg-dark-card px-5 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-slate-600 hover:text-white">
               Simular minha hora na 5x2 ↓
             </a>
           </div>
@@ -555,7 +692,7 @@
                 </li>
               </ul>
             </div>
-            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50">
+            <a href="#baixar" data-play-cta data-cta-location="plan_free" class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-900 transition hover:bg-slate-50">
               Começar Grátis
             </a>
           </div>
@@ -588,7 +725,7 @@
                 </li>
               </ul>
             </div>
-            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800">
+            <a href="#baixar" data-play-cta data-cta-location="plan_pro_annual" class="mt-8 inline-flex w-full items-center justify-center rounded-xl border border-slate-900 bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-800">
               Escolher PRO Anual
             </a>
           </div>
@@ -624,7 +761,7 @@
                 </li>
               </ul>
             </div>
-            <a href="#baixar" data-play-cta class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+            <a href="#baixar" data-play-cta data-cta-location="plan_pro_lifetime" class="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-emerald-500 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
               Garantir Acesso Vitalício
             </a>
           </div>
@@ -698,7 +835,7 @@
           Baixe o Conta Turno gratuitamente no Android e comece a auditar suas horas hoje mesmo.
         </p>
         <div class="mt-7 flex justify-center">
-          <a href="#baixar" data-play-cta class="inline-flex items-center gap-3 rounded-2xl bg-emerald-500 px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400">
+          <a href="#baixar" data-play-cta data-cta-location="footer_cta" class="inline-flex items-center gap-3 rounded-2xl bg-emerald-500 px-7 py-3.5 text-base font-bold text-slate-950 transition hover:bg-emerald-400">
             <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
             </svg>
@@ -740,6 +877,23 @@
   <div id="store-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden translate-y-2 rounded-2xl border border-dark-border bg-dark-card px-4 py-3 text-sm text-white opacity-0 shadow-2xl transition-all duration-200">
     <p class="font-display font-bold text-emerald-400">Em breve na Google Play!</p>
     <p class="mt-0.5 text-xs text-slate-300">O app Android está em fase final de publicação. Dúvidas: contato@artcoder.com.br</p>
+  </div>
+
+  <!-- LGPD Consent Banner -->
+  <div id="consent-banner" role="dialog" aria-label="Preferências de privacidade e cookies" class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-dark-border bg-obsidian/95 p-4 text-slate-200 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+      <p class="text-xs leading-relaxed text-slate-300">
+        Usamos cookies analíticos (Google Analytics 4) apenas para medir acessos e melhorar o simulador. Nenhum valor salarial digitado é enviado ou armazenado. Veja nossa <a href="./privacy" class="font-medium text-emerald-400 underline hover:text-emerald-300">Política de Privacidade</a>.
+      </p>
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="consent-reject" type="button" class="rounded-xl border border-dark-border bg-dark-card px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+          Recusar
+        </button>
+        <button id="consent-accept" type="button" class="rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-emerald-400">
+          Aceitar
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="./assets/js/app.js" defer></script>

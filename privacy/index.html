@@ -3,8 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Consent Mode v2 (Default) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function() {
+      var saved = null;
+      try { saved = localStorage.getItem('ct_consent'); } catch (e) {}
+      var granted = saved === 'granted';
+      gtag('consent', 'default', {
+        'analytics_storage': granted ? 'granted' : 'denied',
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'functionality_storage': 'granted',
+        'security_storage': 'granted',
+        'wait_for_update': 500
+      });
+    })();
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KRFDZB9X');</script>
+  <!-- End Google Tag Manager -->
+
   <title>Política de Privacidade — Conta Turno</title>
   <meta name="description" content="Política de Privacidade do aplicativo Conta Turno e do site contaturno.artcoder.com.br, em conformidade com a LGPD.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0B0F19">
+  <link rel="canonical" href="https://contaturno.artcoder.com.br/privacy">
   <link rel="icon" type="image/png" href="../assets/images/logo_box.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +44,10 @@
   <link rel="stylesheet" href="../assets/css/styles.css">
 </head>
 <body class="bg-ice text-slate-900 antialiased">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KRFDZB9X"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
   <header class="sticky top-0 z-40 border-b border-dark-border bg-obsidian/90 backdrop-blur-md">
     <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="../" class="flex items-center gap-2.5 text-white">
@@ -50,8 +86,9 @@
         </section>
 
         <section>
-          <h2 class="font-display text-lg font-bold text-slate-900">5. Site e Simulador Web</h2>
+          <h2 class="font-display text-lg font-bold text-slate-900">5. Site, Simulador Web e Analytics (GA4 / GTM)</h2>
           <p class="mt-2">O Simulador "Fim da 6x1" disponível em <code>contaturno.artcoder.com.br</code> é executado integralmente no navegador do usuário (client-side). Nenhum valor salarial digitado na calculadora é transmitido ou armazenado em nossos servidores.</p>
+          <p class="mt-2">No site institucional, utilizamos o <strong>Google Tag Manager</strong> e o <strong>Google Analytics 4 (GA4)</strong> com Google Consent Mode v2 para medir acessos e interações agregadas (como cliques em botões e uso de cenários de jornada), sempre sem coleta de dados pessoais ou salariais. Cookies analíticos só são ativados caso você clique em <strong>Aceitar</strong> no banner de consentimento.</p>
         </section>
 
         <section>
