@@ -63,15 +63,10 @@ Para visualizar o site localmente, sirva a raiz do projeto com qualquer servidor
 
 ## Publicação na Google Play
 
-Enquanto o aplicativo estiver em pré-lançamento, a constante `GOOGLE_PLAY_URL` em [assets/js/app.js](assets/js/app.js) permanece vazia (`''`), exibindo um aviso discreto ao clicar nos botões de download.
+O aplicativo está publicado na Google Play em:
+[https://play.google.com/store/apps/details?id=br.com.artcoder.conta_turno](https://play.google.com/store/apps/details?id=br.com.artcoder.conta_turno)
 
-Assim que o app for publicado na Google Play, basta preencher a URL oficial:
-
-```js
-const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=...';
-```
-
-Todos os botões marcados com `data-play-cta` passarão a apontar diretamente para a loja.
+A constante `GOOGLE_PLAY_URL` em [assets/js/app.js](assets/js/app.js) e todos os botões `data-play-cta` em [index.html](index.html) já apontam diretamente para a loja.
 
 ---
 

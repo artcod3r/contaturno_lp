@@ -2,7 +2,7 @@
  * Conta Turno — Landing Page Interactive Logic
  * Config: Atualize GOOGLE_PLAY_URL quando o app estiver publicado na loja.
  */
-const GOOGLE_PLAY_URL = '';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=br.com.artcoder.conta_turno';
 
 const brlFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
